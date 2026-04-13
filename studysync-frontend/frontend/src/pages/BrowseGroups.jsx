@@ -5,6 +5,8 @@ import CreateGroupModal from '../components/CreateGroupModal';
 
 const FACULTIES = ['', 'Engineering & Tech', 'Business', 'Education', 'Health Sciences', 'Arts & Social'];
 
+const GRAD = { background: 'linear-gradient(90deg, #1a56db, #e02424)', border: 'none', color: '#fff' };
+
 export default function BrowseGroups() {
   const [groups, setGroups] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -38,7 +40,7 @@ export default function BrowseGroups() {
         <select className="form-select" style={{ width: 200 }} value={faculty} onChange={e => setFaculty(e.target.value)}>
           {FACULTIES.map(f => <option key={f} value={f}>{f || 'All Faculties'}</option>)}
         </select>
-        <button className="btn btn-primary" onClick={() => setShowCreate(true)}>
+        <button className="btn btn-primary" style={GRAD} onClick={() => setShowCreate(true)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           Create Group
         </button>
@@ -51,7 +53,7 @@ export default function BrowseGroups() {
           <div className="icon">🔍</div>
           <h3>No groups found</h3>
           <p>Try different search terms or be the first to create a group for this course</p>
-          <button className="btn btn-primary" onClick={() => setShowCreate(true)}>Create Group</button>
+          <button className="btn btn-primary" style={GRAD} onClick={() => setShowCreate(true)}>Create Group</button>
         </div>
       ) : (
         <div className="groups-grid">
